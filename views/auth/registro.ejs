@@ -1,0 +1,21 @@
+<section class="panel-formulario">
+  <p class="etiqueta">Cuentas</p>
+  <h1><%= titulo %></h1>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form class="formulario" action="/auth/registro" method="post">
+    <input type="hidden" name="_csrf" value="<%= tokenCsrf() %>">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required value="<%= email %>">
+
+    <label for="clave">Clave</label>
+    <input id="clave" name="clave" type="password" autocomplete="new-password" minlength="12" required aria-describedby="ayuda-clave">
+    <small id="ayuda-clave">Usá al menos 12 caracteres.</small>
+
+    <button type="submit">Crear cuenta</button>
+  </form>
+  <p>¿Ya tenés cuenta? <a href="/auth/login">Ingresar</a></p>
+</section>

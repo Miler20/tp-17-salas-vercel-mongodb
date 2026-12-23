@@ -1,0 +1,37 @@
+{
+  "name": "tp-17-salas-vercel-mongodb",
+  "version": "1.0.0",
+  "description": "TP 17 - Reservas de salas publicada en Vercel, con Express y MongoDB",
+  "main": "app.js",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "start:local": "node --env-file=.env src/index.js",
+    "start:entrada": "node --env-file=.env scripts/probar-entrada.js",
+    "format": "prettier --write app.js src scripts tests",
+    "format:check": "prettier --check app.js src scripts tests",
+    "lint": "eslint app.js src scripts tests",
+    "check": "npm run format:check && npm run lint && npm test",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "connect-mongo": "5.1.0",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "express-rate-limit": "8.7.6",
+    "express-session": "1.18.2",
+    "helmet": "9.0.0",
+    "mongoose": "^8.19.1",
+    "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2"
+  }
+}

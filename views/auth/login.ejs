@@ -1,0 +1,22 @@
+<section class="panel-formulario">
+  <p class="etiqueta">Cuentas</p>
+  <h1><%= titulo %></h1>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <p>Necesitás una sesión para crear, editar o eliminar reservas. Las consultas son públicas.</p>
+
+  <form class="formulario" action="/auth/login" method="post">
+    <input type="hidden" name="_csrf" value="<%= tokenCsrf() %>">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="username" required value="<%= email %>">
+
+    <label for="clave">Clave</label>
+    <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+
+    <button type="submit">Ingresar</button>
+  </form>
+  <p>¿No tenés cuenta? <a href="/auth/registro">Crear cuenta</a></p>
+</section>

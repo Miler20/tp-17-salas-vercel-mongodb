@@ -1,0 +1,28 @@
+<section class="detalle">
+  <p class="etiqueta">Antes de salir</p>
+  <h1><%= titulo %></h1>
+
+  <% if (clima.esEjemplo) { %>
+    <p class="advertencia"><%= clima.aviso %></p>
+  <% } %>
+
+  <p><strong>Localidad:</strong> <%= clima.localidad %></p>
+  <p><strong>Hora del dato:</strong> <%= clima.hora %> (hora local)</p>
+  <p><strong>Temperatura:</strong> <%= clima.temperatura %> <%= clima.unidadTemperatura %></p>
+  <p><strong>Viento:</strong> <%= clima.viento %> <%= clima.unidadViento %></p>
+
+  <p>
+    <strong>Fuente:</strong>
+    <% if (clima.esEjemplo) { %>
+      <%= clima.fuente %>
+    <% } else { %>
+      <a href="https://open-meteo.com/"><%= clima.fuente %></a>.
+      <%= clima.aviso %>
+    <% } %>
+  </p>
+
+  <p>
+    Son las condiciones de la ciudad. La disponibilidad de la sala y la fecha
+    se consultan en la ficha de cada <a href="/reservas">reserva</a>.
+  </p>
+</section>

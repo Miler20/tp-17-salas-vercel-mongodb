@@ -1,0 +1,29 @@
+<section class="panel-formulario">
+  <p class="etiqueta">Reservas de salas · Cambio parcial</p>
+  <h1><%= titulo %></h1>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <p><strong>Reserva:</strong> <%= id %></p>
+
+  <form class="formulario" action="/reservas/<%= id %>/estado" method="post">
+    <input type="hidden" name="_csrf" value="<%= tokenCsrf() %>">
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado" required>
+      <% if (!["pendiente", "confirmada"].includes(valores.estado)) { %>
+        <option value="" selected>Seleccioná un estado</option>
+      <% } %>
+      <option value="pendiente" <%= valores.estado === "pendiente" ? "selected" : "" %>>Pendiente</option>
+      <option value="confirmada" <%= valores.estado === "confirmada" ? "selected" : "" %>>Confirmada</option>
+    </select>
+    <% if (error && valores.estado) { %>
+      <p>Valor recibido: <%= valores.estado %></p>
+    <% } %>
+
+    <button type="submit">Guardar estado</button>
+    <a href="/reservas/<%= id %>">Cancelar</a>
+  </form>
+  <p><small>Solo cambia el estado. Los demás datos y el identificador se conservan.</small></p>
+</section>

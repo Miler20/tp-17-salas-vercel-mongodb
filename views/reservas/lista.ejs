@@ -1,0 +1,105 @@
+<section>
+  <p class="etiqueta"><%= seccion %></p>
+  <h1><%= titulo %></h1>
+
+  <p>
+    <% if (locals.usuario) { %>
+      <a class="boton" href="/reservas/nueva">Nueva reserva</a>
+    <% } else { %>
+      <a href="/auth/login">Ingresá</a> para crear o modificar reservas.
+    <% } %>
+  </p>
+
+  <form class="busqueda" action="/reservas" method="get">
+    <div>
+      <label for="q">Estudiante</label>
+      <input id="q" name="q" type="text" maxlength="60" value="<%= criterios.q %>">
+    </div>
+
+    <div>
+      <label for="sala">Sala</label>
+      <input id="sala" name="sala" type="text" maxlength="80" list="salas" value="<%= criterios.sala %>">
+      <datalist id="salas">
+        <option value="Sala Norte"></option>
+        <option value="Sala Sur"></option>
+        <option value="Sala Multimedia"></option>
+      </datalist>
+    </div>
+
+    <div>
+      <label for="orden">Orden</label>
+      <select id="orden" name="orden">
+        <% [["estudiante", "Estudiante"], ["personas-asc", "Menos personas primero"], ["personas-desc", "Más personas primero"]].forEach(([valor, texto]) => { %>
+          <option value="<%= valor %>" <%= criterios.orden === valor ? "selected" : "" %>><%= texto %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div>
+      <label for="limite">Por página</label>
+      <input id="limite" name="limite" type="number" min="1" max="20" step="1" required value="<%= criterios.limite %>">
+    </div>
+
+    <div class="acciones">
+      <button type="submit">Buscar</button>
+      <a href="/reservas">Limpiar</a>
+    </div>
+  </form>
+
+  <p>
+    <strong>Criterios:</strong>
+    estudiante: <%= criterios.q ? `«${criterios.q}»` : "todos" %> ·
+    sala: <%= criterios.sala || "todas" %> ·
+    orden: <%= criterios.orden %> ·
+    <%= criterios.limite %> por página
+  </p>
+
+  <% if (total === 0) { %>
+
+    <p>No hay coincidencias.</p>
+    <p><a href="/reservas">Limpiar búsqueda</a></p>
+
+  <% } else if (reservas.length === 0) { %>
+
+    <p>La página <%= pagina %> está fuera de los resultados. Total de reservas encontradas: <%= total %>.</p>
+    <p><a href="<%= enlaces.primera %>">Ir a la primera página</a></p>
+
+  <% } else { %>
+
+    <p>Total: <%= total %> · Página <%= pagina %> de <%= paginas %></p>
+
+    <div class="grilla">
+      <% reservas.forEach((reserva) => { %>
+        <article class="tarjeta">
+          <h2><%= reserva.estudiante %></h2>
+          <p><strong>Sala:</strong> <%= reserva.sala %></p>
+          <p><strong>Fecha:</strong> <%= reserva.fecha %></p>
+          <p><strong>Turno:</strong> <%= reserva.turno %></p>
+          <p><strong>Personas:</strong> <%= reserva.personas %></p>
+          <p><strong>Estado:</strong> <%= reserva.estado %></p>
+          <p>
+            <a href="/reservas/<%= reserva.id %>">Ver detalle</a>
+            <% if (locals.usuario && reserva.propietario === usuario.id) { %>
+            ·
+            <a href="/reservas/<%= reserva.id %>/editar">Editar reserva</a>
+            ·
+            <a href="/reservas/<%= reserva.id %>/estado">Cambiar estado</a>
+            ·
+            <a href="/reservas/<%= reserva.id %>/eliminar">Eliminar</a>
+            <% } %>
+          </p>
+        </article>
+      <% }) %>
+    </div>
+
+    <nav class="paginacion" aria-label="Páginas de resultados">
+      <% if (enlaces.anterior) { %>
+        <a rel="prev" href="<%= enlaces.anterior %>">Anterior</a>
+      <% } %>
+      <% if (enlaces.siguiente) { %>
+        <a rel="next" href="<%= enlaces.siguiente %>">Siguiente</a>
+      <% } %>
+    </nav>
+
+  <% } %>
+</section>

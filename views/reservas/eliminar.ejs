@@ -1,0 +1,23 @@
+<section class="panel-formulario">
+  <p class="etiqueta">Reservas de salas · Eliminación</p>
+  <h1><%= titulo %></h1>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <p class="advertencia">Esta acción es permanente: la reserva no se puede recuperar.</p>
+
+  <p><strong>Estudiante:</strong> <%= reserva.estudiante %></p>
+  <p><strong>Sala:</strong> <%= reserva.sala %></p>
+  <p><strong>Fecha:</strong> <%= reserva.fecha %></p>
+  <p><strong>Turno:</strong> <%= reserva.turno %></p>
+  <p><strong>ID:</strong> <%= reserva.id %></p>
+
+  <form class="formulario" action="/reservas/<%= reserva.id %>/eliminar" method="post">
+    <input type="hidden" name="_csrf" value="<%= tokenCsrf() %>">
+    <input type="hidden" name="confirmar" value="si">
+    <button class="boton-peligro" type="submit">Sí, eliminar reserva</button>
+    <a href="/reservas/<%= reserva.id %>">Cancelar</a>
+  </form>
+</section>

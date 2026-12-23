@@ -1,0 +1,24 @@
+<section class="hero">
+  <p class="etiqueta">
+    BIBLIOTECA
+  </p>
+
+  <h1>
+    <%= titulo %>
+  </h1>
+
+  <p>
+    Aplicación para consultar salas de estudio
+    y reservar temporalmente un turno.
+  </p>
+
+  <a class="boton" href="/reservas">
+    Ver reservas
+  </a>
+
+  <% if (locals.usuario) { %>
+    <a href="/reservas/nueva">Nueva reserva</a>
+  <% } else { %>
+    <a href="/auth/login">Ingresar para reservar</a>
+  <% } %>
+</section>

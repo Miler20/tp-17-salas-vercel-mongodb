@@ -1,0 +1,13 @@
+<section class="detalle">
+  <p class="etiqueta"><%= seccion %></p>
+  <h1><%= titulo %></h1>
+  <p>Solo vos podés ver esta información.</p>
+
+  <% if (creador) { %>
+    <p><strong>Cuenta:</strong> <%= creador.email %></p>
+  <% } else { %>
+    <p class="advertencia">La cuenta que creó esta reserva ya no está disponible.</p>
+  <% } %>
+
+  <p><a href="/reservas/<%= id %>">Volver a la reserva</a></p>
+</section>
