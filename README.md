@@ -2,7 +2,7 @@
 
 Continuación del TP 16. La aplicación se publica en Vercel y usa la misma base de Atlas. Cuentas, permisos, token CSRF y clima funcionan igual que en la PC.
 
-**Aplicación:** PENDIENTE_URL
+**Aplicación:** https://tp-17-salas-vercel-mongodb-chi.vercel.app
 
 ## Instalación
 
@@ -60,18 +60,22 @@ El contador de ingresos fallidos está en la memoria de cada instancia, así que
 
 | Comprobación | Resultado |
 |---|---|
-| Versión publicada: URL, fecha y commit | Pendiente |
-| `GET /reservas` y `GET /api/reservas/consulta` | Pendiente |
-| Reserva conocida del TP 16, por ID | Pendiente |
-| Alta desde la web: ID y estado inicial | Pendiente |
-| PATCH desde Postman y estado al recargar | Pendiente |
-| PATCH con otra cuenta | Pendiente |
-| `/clima` y `GET /api/clima` | Pendiente |
+| Versión publicada | https://tp-17-salas-vercel-mongodb-chi.vercel.app, 23/12/2026, commit `91a6ae2`. Los commits posteriores solo cambian este README |
+| Consulta | `GET /reservas` y `GET /api/reservas/consulta`: 200 en las dos, con la reserva «Ana Alba 5c728b» |
+| Reserva conocida del TP 16 | `GET /api/reservas/6b2c2ed6af70633cac014df4`: 200, Ana Uno, Sala Norte, confirmada |
+| Alta desde el formulario web | ID `6b2c3b99042bdbf5f086ac33`, estado inicial pendiente |
+| PATCH con la cuenta dueña | 200, estado confirmada. Al recargar la página de la reserva se ve confirmada |
+| PATCH con otra cuenta | 403. Al consultarla después, la reserva seguía pendiente |
+| Colección de Postman | Reserva `6b2c3ba8374ece333f4068bb`: de pendiente a confirmada, PATCH 200. 9 comprobaciones aprobadas |
+| Clima en modo local | `GET /clima` y `GET /api/clima`: 200 en las dos, 24.5 °C, fuente «Ejemplo local» |
+| Pruebas al construir | 59 aprobadas en Vercel |
+
+El alta, los permisos y el clima se comprobaron con `scripts/verificar-publicacion.js`, que envía los mismos formularios y solicitudes por HTTP. La colección de Postman se ejecutó con Newman, su ejecutor por consola.
 
 El recorrido se puede repetir con:
 
 ```bash
-node scripts/verificar-publicacion.js https://DIRECCION.vercel.app
+node scripts/verificar-publicacion.js https://tp-17-salas-vercel-mongodb-chi.vercel.app
 ```
 
 Crea dos cuentas ficticias con claves al azar y deja una reserva confirmada. No muestra claves, cookies ni tokens.
